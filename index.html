@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jack Levi portfolio</title>
+<meta name="description" content="Jack Levi, data science at UW–Madison. Projects in insurance AI and hockey analytics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#16181b,#eceef0);--mut:light-dark(#5d646c,#a2a9b1);--ln:light-dark(#e2e5e8,#2c3136);--ac:light-dark(#1f6fb8,#62aeea);--bad:light-dark(#d0564d,#e5736b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:720px;padding:clamp(40px,9vw,88px) 20px 64px;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}html{background:var(--bg)}
+h1,h2,h3{font-weight:600;margin:0;line-height:1.25}h1{font-size:34px;letter-spacing:-.02em}h2{font-size:22px;letter-spacing:-.01em;margin:64px 0 8px}h3{font-size:18px}
+p{margin:8px 0}.m{color:var(--mut)}.s{font-size:15px;line-height:1.5}a{color:var(--ac);text-underline-offset:3px}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+article{padding:24px 0;border-bottom:1px solid var(--ln)}article:last-of-type{border:0}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.links a{min-height:44px;display:flex;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:6px;background:none;color:var(--ink);cursor:pointer}.seg [aria-pressed=true]{border-color:var(--ink)}
+#rink{display:block;width:100%;max-width:480px;height:auto}#rink text{text-anchor:middle;fill:var(--ink)}#rink g[data-z]{cursor:pointer}#rink g[data-z]:focus{outline:none}#rink g[data-z]:focus-visible path{stroke:var(--ink);stroke-width:1}#say{min-height:3em;margin:12px 0 0}
+.flow{margin:18px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;font-size:15px;line-height:1.5;color:var(--mut)}.flow b{display:block;color:var(--ink);font-weight:600}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 48px;gap:12px;align-items:center;margin:8px 0;font-size:15px}.bar i{display:block;height:16px;border-radius:3px;background:var(--mut);opacity:.45}.bar i.a{background:var(--ac);opacity:1}.bar b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+label{display:flex;justify-content:space-between;font-size:15px;margin-top:14px}label span{font-weight:600}input{display:block;width:100%;height:44px;margin:0;accent-color:var(--ac)}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:14px 0}.ex p{flex-basis:100%;margin:2px 0 0}
+</style></head><body>
+<header><h1>Jack Levi</h1>
+<p>I build data and AI tools for insurance and hockey. I’m studying data science at UW–Madison and graduate in May 2027.</p>
+<div class="links"><a href="mailto:jackrlevi@gmail.com">jackrlevi@gmail.com</a><a href="https://www.linkedin.com/in/jrlevi">LinkedIn</a></div></header>
+<main><h2>Projects</h2>
+<article id="claims"><h3>Claims intelligence system</h3>
+<p>Turns messy insurance claim notes into a structured record that can be traced back to the source. Fixed rules make the key decisions, and a self-hosted language model only reads and writes. I evaluated it on 6,000 claims.</p>
+<ol class="flow"><li><b>Read</b>The model labels what happened in each note.</li><li><b>Decide</b>Fixed rules set status, stage and fraud flags.</li><li><b>Write</b>The model drafts a plain summary.</li><li><b>Check</b>An automated test compares it with the notes.</li></ol>
+<p class="s">Time per claim, after cutting six model calls to one:</p>
+<div class="bar"><span>Before</span><i></i><b>260s</b></div><div class="bar" style="margin-bottom:16px"><span>After</span><i class="a" style="width:25%"></i><b>65s</b></div>
+<p class="m s">Python, LangGraph, Ollama, FastAPI. Built at Frontline Insurance, 2026.</p></article>
+<article id="goalies"><h3>NHL goalie analytics</h3>
+<p>A model trained on 269,220 shots that estimates how many goals an average goalie would have allowed. The main finding: most goalie “weak spots” don’t repeat from one season to the next. Here is Connor Hellebuyck’s map.</p>
+<div class="seg" id="seg" role="group" aria-label="Situation"></div>
+<svg id="rink" viewBox="-43.5 -1 87 77" role="group" aria-label="Rink map of goals saved above expected by shot location"></svg>
+<p id="say" class="s" aria-live="polite"></p>
+<p class="m s">Goals saved above expected, by where the shot came from. Blue is better than average, red is worse. Select a zone.</p></article>
+<article id="trades"><h3>NHL trade evaluator</h3>
+<p>A web app for building and grading trades. It rates players out of 100, values stars on a curve so depth players can’t add up to one, and searches all 32 teams for a trade partner. Backtested against real trades. Move the sliders to see why two good players don’t equal one star.</p>
+<label for="star">One star, rated <span id="sv"></span></label><input id="star" type="range" min="40" max="100" value="90">
+<label for="pair">Two players, each rated <span id="pv"></span></label><input id="pair" type="range" min="20" max="100" value="50">
+<div id="out" aria-live="polite"></div><p class="m s">Trade value from the curve alone. The full model also weighs contracts, position, roster spots and draft picks.</p>
+<p class="m s">Python, JavaScript, NHL API, MoneyPuck data.</p></article>
+<article id="impact"><h3>Player impact tool</h3>
+<p>Scores every player’s game and compares him with others at his position. I built it as a student manager and presented it to Wisconsin men’s hockey coaches and operations staff.</p>
+<p class="m s">Per-game impact scores, position rankings, radar charts and side-by-side comparison. Team data isn’t shown here.</p></article>
+<article id="news"><h3>Financial news sentiment vs. markets</h3>
+<p>A team research project comparing three ways to score the tone of financial news (a word list, FinBERT and a large language model) against stock and prediction-market movement. I built a separate cleaned dataset to cross-check the team’s.</p>
+<p class="m s">Python, FinBERT, LLMs. LIS 501, fall 2026.</p></article></main>
+<section><h2>Experience</h2>
+<div class="ex"><h3>Student manager, Wisconsin men’s hockey</h3><span class="m s">2024 to present</span><p>Run game-day and practice setups for a Division I program, support players and staff, and track equipment inventory. Built the player impact tool above and presented it to coaches and operations staff.</p></div>
+<div class="ex"><h3>AI engineer intern, Frontline Insurance</h3><span class="m s">Summer 2026</span><p>Designed, built and tested the claims system above in Belfast. Made it four times faster, and added an automated check that caught an error manual review had missed.</p></div>
+<div class="ex"><h3>Data management intern, Frontline Insurance</h3><span class="m s">Summer 2025</span><p>Queried policy, claims and customer data in SQL for underwriting and actuarial work. Built Power BI dashboards, plus a Python tool that shows exactly what changed between two versions of a report.</p></div>
+<div class="ex"><h3>Chapter president, Beta Theta Pi</h3><span class="m s">2025 to 2026</span><p>Appointed by the general fraternity to lead a 160-member chapter through a reorganization. Directed a 10-officer board and oversaw a $1.5M operating portfolio.</p></div></section>
+<footer class="m s" style="margin-top:56px">Goalie data: 5,924 shots, October 2023 to December 15, 2026. <a href="https://github.com/sportsdataverse/fastRhockey-nhl-data">SportsDataverse</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adapted. Not affiliated with the NHL.</footer>
+<script>{
+const $=i=>document.getElementById(i),sg=v=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(1);
+// zone: [shots, goals, expected goals]
+const O=['net_B','net_G','slot','circle_B','circle_G','sharp_B','sharp_G','point_B','point_C','point_G'];
+const D={all:['All shots',[[545,114,109.4],[437,71,78.6],[638,113,118.3],[976,91,91.3],[968,91,94.3],[281,10,17.4],[243,7,16.1],[649,9,15.8],[231,8,10.8],[648,17,16.0]]],
+ev:['Even strength',[[417,87,82.5],[332,54,59.3],[504,76,90.6],[770,66,66.6],[762,64,68.0],[247,7,13.5],[212,3,12.5],[590,5,13.0],[182,3,7.4],[583,15,13.0]]],
+pk:['Penalty kill',[[104,23,21.9],[82,16,14.8],[103,29,21.0],[169,21,20.9],[171,24,22.7],[25,3,3.3],[27,4,3.3],[40,2,2.2],[40,3,2.8],[48,2,2.3]]]};
+const Z={net_B:['Net front, blocker side',-9.5,15,'M0 11H-8A8 8 0 0 0 -6.93 15L-10.39 17A12 12 0 0 0 0 23Z'],net_G:['Net front, glove side',9.5,15,'M0 11H8A8 8 0 0 1 6.93 15L10.39 17A12 12 0 0 1 0 23Z'],slot:['Slot',0,32,'M0 11L9 16.2V41.7A32 32 0 0 1 -9 41.7V16.2Z'],circle_B:['Blocker-side circle',-23,37,'M0 11L-38.97 33.5A45 45 0 0 0 0 56Z'],circle_G:['Glove-side circle',23,37,'M0 11L38.97 33.5A45 45 0 0 1 0 56Z'],sharp_B:['Sharp angle, blocker side',-30,14,'M0 11L-86.6 61V-5H0Z'],sharp_G:['Sharp angle, glove side',30,14,'M0 11L86.6 61V-5H0Z'],point_B:['Blocker-side point',-27,62,'M-44 0H-9V76H-44Z'],point_C:['Center point',0,63,'M-9 0H9V76H-9Z'],point_G:['Glove-side point',27,62,'M9 0H44V76H9Z']};
+let cur='all',sel='sharp_G';
+const order=['point_B','point_C','point_G','circle_B','circle_G','slot','sharp_B','sharp_G','net_B','net_G'];
+function draw(){const d=D[cur][1];
+$('seg').innerHTML=Object.keys(D).map(k=>`<button id="b-${k}" data-k="${k}" aria-pressed="${k==cur}">${D[k][0]}</button>`).join('');
+const v=k=>{const r=d[O.indexOf(k)];return r[2]-r[1]},op=k=>Math.min(.85,.1+Math.abs(v(k))/Math.sqrt(d[O.indexOf(k)][2])*.36);
+$('rink').innerHTML=`<defs><clipPath id="cp"><path d="M-42.5 75V28A28 28 0 0 1 -14.5 0H14.5A28 28 0 0 1 42.5 28V75Z"/></clipPath></defs><g clip-path="url(#cp)">`+
+order.map(k=>`<g data-z="${k}" tabindex="0" role="button" aria-pressed="${k==sel}" aria-label="${Z[k][0]}, ${sg(v(k))} goals saved above expected"><path d="${Z[k][3]}" fill="var(--bg)" stroke="var(--bg)" stroke-width=".8"/><path d="${Z[k][3]}" fill="${v(k)<0?'var(--bad)':'var(--ac)'}" fill-opacity="${op(k).toFixed(2)}" stroke="var(--bg)" stroke-width=".8"/></g>`).join('')+
+`<g fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width=".35" pointer-events="none"><circle cx="-22" cy="31" r="15"/><circle cx="22" cy="31" r="15"/><path d="M-43 11H43"/></g><path d="M-3 11V7.6H3V11Z" fill="none" stroke="var(--ink)" stroke-width=".7"/><path d="M-43 74.4H43" stroke="var(--ac)" stroke-width="1.6"/></g><path d="M-42.5 75V28A28 28 0 0 1 -14.5 0H14.5A28 28 0 0 1 42.5 28V75" fill="none" stroke="var(--mut)" stroke-width=".7"/>`+
+order.map(k=>`<g pointer-events="none"><rect x="${Z[k][1]-6}" y="${Z[k][2]-3.6}" width="12" height="6.2" rx="1.4" fill="var(--bg)" fill-opacity=".88" ${k==sel?'stroke="var(--ink)" stroke-width=".6"':''}/><text x="${Z[k][1]}" y="${Z[k][2]+.9}" font-size="3.9" font-weight="600" font-family="Inter,sans-serif">${sg(v(k))}</text></g>`).join('');
+const r=d[O.indexOf(sel)];$('say').textContent=`${Z[sel][0]}: ${r[1]} goals allowed on ${r[0]} shots. An average goalie would allow about ${r[2].toFixed(1)}.`}
+$('seg').onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;draw();$('b-'+k).focus()}};
+const pick=e=>{const g=e.target.closest('[data-z]');if(!g)return;sel=g.dataset.z;draw();$('rink').querySelector(`[data-z=${sel}]`).focus({preventScroll:true})};
+$('rink').onclick=pick;$('rink').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}};
+const val=r=>Math.pow(r/100,1.5)*100;
+function curve(){const a=+$('star').value,b=+$('pair').value,A=val(a),B=2*val(b),m=Math.max(A,B,100);$('sv').textContent=a;$('pv').textContent=b;
+$('out').innerHTML=`<div class="bar" style="margin-top:12px"><span>One star</span><i class="a" style="width:${A/m*100}%"></i><b>${A.toFixed(0)}</b></div><div class="bar"><span>Two players</span><i style="width:${B/m*100}%"></i><b>${B.toFixed(0)}</b></div><p><b>${Math.abs(A-B)<2?'An even swap on the curve.':A>B?'The star is worth more.':'The two players are worth more.'}</b> The ratings alone add up to ${a} against ${2*b}.</p>`}
+$('star').oninput=$('pair').oninput=curve;draw();curve();
+}</script></body></html>
